@@ -5,7 +5,7 @@ async function start(){
  if(!root){
  const links=document.querySelectorAll('.account-link');if(!links.length||!SUPABASE_URL||!SUPABASE_PUBLIC_KEY)return;
  const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');const db=createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);
- let revision=0;async function sync(session){const current=++revision;let name=session?.user?.user_metadata?.display_name||session?.user?.email?.split('@')[0];let role='user';if(session){const {data}=await db.from('profiles').select('display_name,role').eq('id',session.user.id).maybeSingle();name=data?.display_name||name;role=data?.role||role;}if(current!==revision)return;links.forEach(a=>{a.textContent=session?(name||'My account'):'Sign in';a.href=session?(role==='admin'?'admin.html':'dashboard.html'):'login.html';});}
+ let revision=0;async function sync(session){const current=++revision;let name=session?.user?.user_metadata?.display_name||session?.user?.email?.split('@')[0];let role='user';if(session){const {data}=await db.from('profiles').select('display_name,role').eq('id',session.user.id).maybeSingle();name=data?.display_name||name;role=data?.role||role;}if(current!==revision)return;links.forEach(a=>{a.textContent=session?(name||'My account'):'Sign in';a.href=session?(role==='admin'?'admin.html':'dashboard.html'):'login.html'; a.title=session?'Open your account workspace':'Sign in';});}
  const refresh=async()=>sync((await db.auth.getSession()).data.session);db.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>sync(session),0);});window.addEventListener('pageshow',refresh);await refresh();return;
  }
  root.innerHTML='<div class="account-panel"><p class="account-status" role="status"></p><div class="account-content"></div></div>';

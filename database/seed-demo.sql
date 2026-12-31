@@ -1,0 +1,13 @@
+begin;
+insert into public.categories(title,body,is_demo) select 'Demo categories','Illustrative record for prototype review',true where not exists(select 1 from public.categories where is_demo);
+insert into public.qualifications(title,body,is_demo) select 'Demo qualifications','Illustrative record for prototype review',true where not exists(select 1 from public.qualifications where is_demo);
+insert into public.disciplines(title,body,is_demo) select 'Demo disciplines','Illustrative record for prototype review',true where not exists(select 1 from public.disciplines where is_demo);
+insert into public.trainers(title,body,is_demo) select 'Demo trainers','Illustrative record for prototype review',true where not exists(select 1 from public.trainers where is_demo);
+insert into public.website_pages(title,body,is_demo) select 'Demo website pages','Illustrative record for prototype review',true where not exists(select 1 from public.website_pages where is_demo);
+insert into public.announcements(title,body,is_demo) select 'Demo announcements','Illustrative record for prototype review',true where not exists(select 1 from public.announcements where is_demo);
+insert into public.partners(title,body,is_demo) select 'Demo partners','Illustrative record for prototype review',true where not exists(select 1 from public.partners where is_demo);
+insert into public.media(title,body,is_demo) select 'Demo media','Illustrative record for prototype review',true where not exists(select 1 from public.media where is_demo);
+insert into public.site_settings(title,body,is_demo) select 'Demo site settings','Illustrative record for prototype review',true where not exists(select 1 from public.site_settings where is_demo);
+insert into public.contact_messages(title,body,is_demo) select 'Demo contact messages','Illustrative record for prototype review',true where not exists(select 1 from public.contact_messages where is_demo);
+insert into public.faqs(title,body,is_demo) select 'Demo faqs','Illustrative record for prototype review',true where not exists(select 1 from public.faqs where is_demo);
+commit;
