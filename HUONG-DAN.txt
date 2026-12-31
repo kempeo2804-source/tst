@@ -1,0 +1,1 @@
+Chép index.html và thư mục assets vào V4, ghi đè file trùng. Không xóa assets cũ. Không thay config.js. Sáu logo cắt từ ảnh màn hình người dùng cung cấp; các tên còn lại là chữ tạm. CPD chỉ hiển thị, không có trang chi tiết. Cần xác nhận quyền sử dụng logo trước khi công bố. Ctrl+F5 để xem.
